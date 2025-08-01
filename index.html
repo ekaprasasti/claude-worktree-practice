@@ -9,10 +9,14 @@
 <body>
     <div class="container">
         <h1>Simple Task Manager</h1>
+        <div class="storage-info">
+            <small>✅ Auto-saves to local storage</small>
+        </div>
         <div id="app">
             <div class="add-task">
                 <input type="text" id="taskInput" placeholder="Add a new task...">
                 <button onclick="addTask()">Add Task</button>
+                <button onclick="clearAllTasks()" style="background: #dc3545;">Clear All</button>
             </div>
             <ul id="taskList" class="task-list">
                 <!-- Tasks will be added here -->

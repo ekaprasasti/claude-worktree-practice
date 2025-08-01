@@ -1,5 +1,19 @@
 let tasks = [];
 
+// Load tasks from localStorage on page load
+function loadTasks() {
+    const savedTasks = localStorage.getItem('taskManagerTasks');
+    if (savedTasks) {
+        tasks = JSON.parse(savedTasks);
+        renderTasks();
+    }
+}
+
+// Save tasks to localStorage
+function saveTasks() {
+    localStorage.setItem('taskManagerTasks', JSON.stringify(tasks));
+}
+
 function addTask() {
     const input = document.getElementById('taskInput');
     const taskText = input.value.trim();
@@ -15,11 +29,13 @@ function addTask() {
     tasks.push(task);
     input.value = '';
     renderTasks();
+    saveTasks();
 }
 
 function deleteTask(id) {
     tasks = tasks.filter(task => task.id !== id);
     renderTasks();
+    saveTasks();
 }
 
 function toggleTask(id) {
@@ -27,6 +43,7 @@ function toggleTask(id) {
     if (task) {
         task.completed = !task.completed;
         renderTasks();
+        saveTasks();
     }
 }
 
@@ -44,6 +61,18 @@ function renderTasks() {
         taskList.appendChild(li);
     });
 }
+
+// Clear all tasks
+function clearAllTasks() {
+    if (confirm('Are you sure you want to clear all tasks?')) {
+        tasks = [];
+        renderTasks();
+        saveTasks();
+    }
+}
+
+// Load tasks when page loads
+document.addEventListener('DOMContentLoaded', loadTasks);
 
 // Allow adding tasks with Enter key
 document.getElementById('taskInput').addEventListener('keypress', function(e) {
