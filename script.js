@@ -45,6 +45,20 @@ function renderTasks() {
     });
 }
 
+// Theme toggle functionality
+function toggleTheme() {
+    const body = document.body;
+    const button = document.querySelector('.theme-toggle');
+    
+    body.classList.toggle('dark-theme');
+    
+    if (body.classList.contains('dark-theme')) {
+        button.textContent = '☀️ Light';
+    } else {
+        button.textContent = '🌙 Dark';
+    }
+}
+
 // Allow adding tasks with Enter key
 document.getElementById('taskInput').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') {
